@@ -1,0 +1,12 @@
+services:
+  bot:
+    build: .
+    env_file: .env
+    restart: unless-stopped
+    volumes:
+      - ./db:/app/db            # готовая векторная база
+      - ./storage:/app/storage  # история и оценки (SQLite)
+      - hf_cache:/root/.cache/huggingface  # кэш модели эмбеддингов
+
+volumes:
+  hf_cache:
